@@ -34,8 +34,8 @@ RUN apt-get update && \
 COPY --from=build /install/local /usr/local
 
 # Create audio group with host's GID (usually 29) and sendspin user
-RUN groupadd -g 1001 sendspin && \
-  useradd -u 1001 -g 1001 -G audio -r -s /bin/false sendspin
+RUN groupadd -g 1000 sendspin && \
+  useradd -u 1000 -g 1000 -G audio -r -s /bin/false sendspin
 
 # Create entrypoint script that accepts additional arguments
 COPY entrypoint.sh /entrypoint.sh
