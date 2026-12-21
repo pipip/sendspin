@@ -6,7 +6,6 @@ services:
   sendspin:
     image: ghcr.io/pipip/sendspin:latest
     container_name: sendspin
-    restart: unless-stopped
     privileged: true
     network_mode: host  # for mDNS discovery
     # User who owns the Pulse/PipeWire socket
@@ -19,7 +18,6 @@ services:
       - PULSE_SERVER=${PULSE_SERVER}
       - CLIENT_NAME=${SENDSPIN_NAME}
       - SENDSPIN_NAME=${SENDSPIN_NAME}
-      - SENDSPIN_ID=${SENDSPIN_NAME}
       # SENDSPIN_AUDIO_DEVICE: ""
       - SENDSPIN_LOG_LEVEL=${SENDSPIN_LOG_LEVEL}
       - SENDSPIN_HARDWARE_VOLUME=${SENDSPIN_HARDWARE_VOLUME}

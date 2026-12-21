@@ -101,7 +101,6 @@ add_opt() {
 
 add_opt SENDSPIN_URL              "--url"
 add_opt SENDSPIN_NAME             "--name"
-add_opt SENDSPIN_ID               "--id"
 add_opt SENDSPIN_AUDIO_DEVICE     "--audio-device"
 add_opt SENDSPIN_AUDIO_FORMAT     "--audio-format"
 add_opt SENDSPIN_LOG_LEVEL        "--log-level"
