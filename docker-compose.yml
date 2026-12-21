@@ -12,6 +12,8 @@ services:
     user: "${SC_USER_ID}:${SC_USER_GROUP}"
     env_file: .env
     environment:
+      - HOME=/config
+      - XDG_CONFIG_HOME=/config
       # Pulseaudio
       - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
       # Tells libpulse where to reach the host's audio server "unix:/tmp/runtime/pulse/native"
