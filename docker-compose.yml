@@ -1,0 +1,43 @@
+# --- List the audio devices seen by the container ---
+# (needed to choose the right value for SENDSPIN_AUDIO_DEVICE):
+#   docker compose run --rm sendspin-client audio-devices list
+
+services:
+  sendspin:
+    image: ghcr.io/pipip/sendspin:latest
+    container_name: sendspin
+    restart: unless-stopped
+    privileged: true
+    network_mode: host  # for mDNS discovery
+    # User who owns the Pulse/PipeWire socket
+    user: "${SC_USER_ID}:${SC_USER_GROUP}"
+    env_file: .env
+    environment:
+      # Pulseaudio
+      - XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR}
+      # Tells libpulse where to reach the host's audio server "unix:/tmp/runtime/pulse/native"
+      - PULSE_SERVER=${PULSE_SERVER}
+      - CLIENT_NAME=${SENDSPIN_NAME}
+      - SENDSPIN_NAME=${SENDSPIN_NAME}
+      - SENDSPIN_ID=${SENDSPIN_NAME}
+      # SENDSPIN_AUDIO_DEVICE: ""
+      - SENDSPIN_LOG_LEVEL=${SENDSPIN_LOG_LEVEL}
+      - SENDSPIN_HARDWARE_VOLUME=${SENDSPIN_HARDWARE_VOLUME}
+      - SENDSPIN_MANUFACTURER=${SENDSPIN_MANUFACTURER}
+      - SENDSPIN_PRODUCT_NAME=${SENDSPIN_PRODUCT_NAME}
+    volumes:
+      - $PWD/config:/config
+      # PulseAudio socket
+      - ${XDG_RUNTIME_DIR}:${XDG_RUNTIME_DIR}
+      # Time and zone
+      - /etc/localtime:/etc/localtime:ro
+      - /etc/timezone:/etc/timezone:ro
+    devices:
+      - /dev/snd:/dev/snd
+    group_add:
+      - audio
+    cap_add:
+      - SYS_NICE
+    restart: unless-stopped
+    logging:
+      driver: journald
